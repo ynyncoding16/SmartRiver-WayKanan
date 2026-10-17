@@ -1,6 +1,6 @@
 package com.mycompany.smartriverwaykanan;
 
-public class SensorCurahHujan extends SensorLingkungan {
+public class SensorCurahHujan extends SensorLingkungan implements DapatDikalibrasi {
     private int curahHujanMm;
 
     public SensorCurahHujan(String id, String lokasi, int tahun, int curahHujanMm) {
@@ -24,5 +24,19 @@ public class SensorCurahHujan extends SensorLingkungan {
         } else {
             System.out.println("   [AMAN] Curah hujan ringan/sedang. Kondisi stabil.");
         }
+    }
+
+    @Override
+    public void hitungRisikoBahaya() {
+        if (this.curahHujanMm > 50) {
+            System.out.println("   [RISIKO] Sedang-Tinggi! Hujan deras berpotensi genangan.");
+        } else {
+            System.out.println("   [RISIKO] Rendah. Intensitas hujan normal.");
+        }
+    }
+
+    @Override
+    public void lakukanKalibrasi() {
+        System.out.println("   [KALIBRASI] Pembersihan corong penampung hujan & penuangan air tes.");
     }
 }

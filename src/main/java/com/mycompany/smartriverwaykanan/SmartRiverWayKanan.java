@@ -1,10 +1,9 @@
 package com.mycompany.smartriverwaykanan;
 
 import java.util.Scanner;
-// Tugas Gabungan LKP 2-5
+
 public class SmartRiverWayKanan {
 
-    // Overloading 1: Parameter String
     public static void cariSensor(String lokasi, SensorLingkungan[] daftar, int jumlah) {
         System.out.println("\n[Pencarian Teks] Hasil pencarian lokasi: \"" + lokasi + "\"");
         boolean ditemukan = false;
@@ -17,7 +16,6 @@ public class SmartRiverWayKanan {
         if (!ditemukan) System.out.println("Sensor tidak ditemukan.");
     }
 
-    // Overloading 2: Parameter int
     public static void cariSensor(int tahun, SensorLingkungan[] daftar, int jumlah) {
         System.out.println("\n[Pencarian Angka] Hasil pencarian tahun: " + tahun);
         boolean ditemukan = false;
@@ -30,7 +28,6 @@ public class SmartRiverWayKanan {
         if (!ditemukan) System.out.println("Sensor tidak ditemukan.");
     }
 
-    // Dynamic Binding / Upcasting Parameter
     public static void simulasiInspeksiSensor(SensorLingkungan sensor) {
         sensor.cekStatus();
     }
@@ -38,11 +35,9 @@ public class SmartRiverWayKanan {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         
-        // Array bertipe Superclass (Polymorphism)
         SensorLingkungan[] daftarSensor = new SensorLingkungan[20];
         int jumlahSensor = 0;
 
-        // Data Awal (Dummy Data)
         daftarSensor[jumlahSensor++] = new SensorKetinggianAir("S-001", "Blambangan Umpu", 2024, 230);
         daftarSensor[jumlahSensor++] = new SensorCurahHujan("S-002", "Kasui", 2025, 65);
         daftarSensor[jumlahSensor++] = new CCTVBantaranSungai("C-001", "Baradatu", 2024, "4K Ultra HD");
@@ -55,7 +50,7 @@ public class SmartRiverWayKanan {
             System.out.println("   SIMULATOR COMMAND CENTER SMART RIVER WAY KANAN       ");
             System.out.println("========================================================");
             System.out.println("1. Tambah Data Sensor Baru");
-            System.out.println("2. Tampilkan Seluruh Data Sensor & Status Monitoring");
+            System.out.println("2. Tampilkan Seluruh Data Sensor & Fitur Interface");
             System.out.println("3. Cari Sensor (Method Overloading)");
             System.out.println("4. Inspeksi Khusus Sensor (Dynamic Binding)");
             System.out.println("5. Keluar Aplikasi");
@@ -113,6 +108,22 @@ public class SmartRiverWayKanan {
                         System.out.print((i + 1) + ". ");
                         daftarSensor[i].tampilkanInfo();
                         simulasiInspeksiSensor(daftarSensor[i]);
+
+                        // Panggil Abstract Method dari Superclass
+                        daftarSensor[i].hitungRisikoBahaya();
+
+                        // Pengecekan instanceof untuk Interface 1
+                        if (daftarSensor[i] instanceof DapatDikalibrasi) {
+                            DapatDikalibrasi sensorKalibrasi = (DapatDikalibrasi) daftarSensor[i];
+                            sensorKalibrasi.lakukanKalibrasi();
+                        }
+
+                        // Pengecekan instanceof untuk Interface 2
+                        if (daftarSensor[i] instanceof DapatKirimSinyal) {
+                            DapatKirimSinyal sensorSinyal = (DapatKirimSinyal) daftarSensor[i];
+                            sensorSinyal.kirimSinyalBahaya();
+                        }
+
                         System.out.println();
                     }
                     System.out.println("Total Sensor Terdaftar: " + SensorLingkungan.totalSensor);
@@ -143,6 +154,7 @@ public class SmartRiverWayKanan {
                         System.out.println("Hasil Inspeksi:");
                         daftarSensor[no - 1].tampilkanInfo();
                         simulasiInspeksiSensor(daftarSensor[no - 1]);
+                        daftarSensor[no - 1].hitungRisikoBahaya();
                     }
                 }
                 case 5 -> {

@@ -1,6 +1,6 @@
 package com.mycompany.smartriverwaykanan;
 
-public class CCTVBantaranSungai extends SensorLingkungan {
+public class CCTVBantaranSungai extends SensorLingkungan implements DapatKirimSinyal {
     private String resolusiKamera;
 
     public CCTVBantaranSungai(String id, String lokasi, int tahun, String resolusiKamera) {
@@ -20,5 +20,15 @@ public class CCTVBantaranSungai extends SensorLingkungan {
     @Override
     public void cekStatus() {
         System.out.println("   [LIVE] Streaming CCTV Aktif. Visual sungai terpantau lancar.");
+    }
+
+    @Override
+    public void hitungRisikoBahaya() {
+        System.out.println("   [RISIKO] Pemantauan visual langsung area bantaran sungai.");
+    }
+
+    @Override
+    public void kirimSinyalBahaya() {
+        System.out.println("   [SINYAL] Mengirim feed video darurat & foto tangkapan layar ke server!");
     }
 }
