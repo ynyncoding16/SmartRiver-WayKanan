@@ -3,8 +3,11 @@ package com.mycompany.smartriverwaykanan;
 public class SensorCurahHujan extends SensorLingkungan implements DapatDikalibrasi {
     private int curahHujanMm;
 
-    public SensorCurahHujan(String id, String lokasi, int tahun, int curahHujanMm) {
+    public SensorCurahHujan(String id, String lokasi, int tahun, int curahHujanMm) throws Exception {
         super(id, lokasi, tahun);
+        if (curahHujanMm < 0) {
+            throw new Exception("Curah hujan tidak boleh bernilai negatif!");
+        }
         this.curahHujanMm = curahHujanMm;
     }
 
@@ -20,23 +23,23 @@ public class SensorCurahHujan extends SensorLingkungan implements DapatDikalibra
     @Override
     public void cekStatus() {
         if (this.curahHujanMm > 50) {
-            System.out.println("   [PERINGATAN] Hujan Lebat Terdeteksi! Waspada erosi & luapan sungai.");
+            System.out.println("   [WARNING] Hujan Lebat Terdeteksi! Waspada erosi bantaran sungai.");
         } else {
-            System.out.println("   [AMAN] Curah hujan ringan/sedang. Kondisi stabil.");
+            System.out.println("   [AMAN] Curah hujan ringan/sedang. Kondisi cuaca stabil.");
         }
     }
 
     @Override
     public void hitungRisikoBahaya() {
         if (this.curahHujanMm > 50) {
-            System.out.println("   [RISIKO] Sedang-Tinggi! Hujan deras berpotensi genangan.");
+            System.out.println("   [RISIKO] Bahaya Sedang-Tinggi: Potensi peningkatan debit hulu sungai.");
         } else {
-            System.out.println("   [RISIKO] Rendah. Intensitas hujan normal.");
+            System.out.println("   [RISIKO] Bahaya Rendah: Tidak ada ancaman cuaca ekstrem.");
         }
     }
 
     @Override
     public void lakukanKalibrasi() {
-        System.out.println("   [KALIBRASI] Pembersihan corong penampung hujan & penuangan air tes.");
+        System.out.println("   [KALIBRASI] Pembersihan corong penakar curah hujan (tipping bucket) selesai.");
     }
 }

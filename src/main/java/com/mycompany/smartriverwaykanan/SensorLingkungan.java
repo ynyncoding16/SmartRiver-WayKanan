@@ -1,13 +1,22 @@
 package com.mycompany.smartriverwaykanan;
 
-public abstract class SensorLingkungan {
+import java.io.Serializable;
+
+public abstract class SensorLingkungan implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String idSensor;
     private String lokasiKecamatan;
     private int tahunPasang;
 
     public static int totalSensor = 0;
 
-    public SensorLingkungan(String idSensor, String lokasiKecamatan, int tahunPasang) {
+    public SensorLingkungan(String idSensor, String lokasiKecamatan, int tahunPasang) throws Exception {
+        if (idSensor == null || idSensor.trim().isEmpty() || lokasiKecamatan == null || lokasiKecamatan.trim().isEmpty()) {
+            throw new Exception("ID Sensor dan Lokasi Kecamatan tidak boleh kosong!");
+        }
+        if (tahunPasang <= 2000) {
+            throw new Exception("Tahun pasang tidak valid (harus lebih dari tahun 2000)!");
+        }
         this.idSensor = idSensor;
         this.lokasiKecamatan = lokasiKecamatan;
         this.tahunPasang = tahunPasang;
@@ -18,11 +27,11 @@ public abstract class SensorLingkungan {
     public String getLokasiKecamatan() { return this.lokasiKecamatan; }
     public int getTahunPasang() { return this.tahunPasang; }
 
-    public void setTahunPasang(int tahunPasang) {
+    public void setTahunPasang(int tahunPasang) throws Exception {
         if (tahunPasang > 2000) {
             this.tahunPasang = tahunPasang;
         } else {
-            System.out.println("Tahun tidak valid!");
+            throw new Exception("Tahun pasang tidak valid!");
         }
     }
 

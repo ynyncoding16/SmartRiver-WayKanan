@@ -3,8 +3,11 @@ package com.mycompany.smartriverwaykanan;
 public class CCTVBantaranSungai extends SensorLingkungan implements DapatKirimSinyal {
     private String resolusiKamera;
 
-    public CCTVBantaranSungai(String id, String lokasi, int tahun, String resolusiKamera) {
+    public CCTVBantaranSungai(String id, String lokasi, int tahun, String resolusiKamera) throws Exception {
         super(id, lokasi, tahun);
+        if (resolusiKamera == null || resolusiKamera.trim().isEmpty()) {
+            throw new Exception("Resolusi kamera wajib diisi!");
+        }
         this.resolusiKamera = resolusiKamera;
     }
 

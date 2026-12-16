@@ -3,8 +3,11 @@ package com.mycompany.smartriverwaykanan;
 public class SensorKetinggianAir extends SensorLingkungan implements DapatDikalibrasi, DapatKirimSinyal {
     private int ketinggianAirCm;
 
-    public SensorKetinggianAir(String id, String lokasi, int tahun, int ketinggianAirCm) {
+    public SensorKetinggianAir(String id, String lokasi, int tahun, int ketinggianAirCm) throws Exception {
         super(id, lokasi, tahun);
+        if (ketinggianAirCm < 0) {
+            throw new Exception("Ketinggian air tidak boleh bernilai negatif!");
+        }
         this.ketinggianAirCm = ketinggianAirCm;
     }
 
@@ -20,28 +23,28 @@ public class SensorKetinggianAir extends SensorLingkungan implements DapatDikali
     @Override
     public void cekStatus() {
         if (this.ketinggianAirCm > 200) {
-            System.out.println("   [PERINGATAN] SIAGA BANJIR! Air melampaui batas aman (>200 cm).");
+            System.out.println("   [WARNING] SIAGA 1 BANJIR! Ketinggian air melampaui batas aman (>200 cm).");
         } else {
-            System.out.println("   [AMAN] Status Normal: Aliran air sungai dalam batas aman.");
+            System.out.println("   [AMAN] Status Normal: Aliran air sungai dalam batas wajar.");
         }
     }
 
     @Override
     public void hitungRisikoBahaya() {
         if (this.ketinggianAirCm > 200) {
-            System.out.println("   [RISIKO] Tinggi! Potensi banjir luapan air sungai.");
+            System.out.println("   [RISIKO] Bahaya Tinggi: Potensi luapan sungai ke pemukiman warga.");
         } else {
-            System.out.println("   [RISIKO] Rendah. Debit air stabil.");
+            System.out.println("   [RISIKO] Bahaya Rendah: Debit air masih terkendali.");
         }
     }
 
     @Override
     public void lakukanKalibrasi() {
-        System.out.println("   [KALIBRASI] Uji sensor pelampung air & penyesuaian nol cm berhasil.");
+        System.out.println("   [KALIBRASI] Kalibrasi pelampung ultrasonik ketinggian air selesai.");
     }
 
     @Override
     public void kirimSinyalBahaya() {
-        System.out.println("   [SINYAL] Mengirim sinyal darurat sirine ke posko BPBD!");
+        System.out.println("   [SINYAL] Sirine peringatan dini banjir diaktifkan ke posko!");
     }
 }
