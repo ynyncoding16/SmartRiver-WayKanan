@@ -27,7 +27,50 @@ public class PusatMonitoring {
         ruangKontrolUtama.bukaRuangan();
     }
 
-    // --- FITUR SERIALIZATION (MEMBEKUKAN OBJEK KE FILE) ---
+    // --- HELPER GUI JAVAFX ---
+    public String getNamaPusat() {
+        return this.namaPusat;
+    }
+
+    public int getJumlahPetugas() {
+        return this.dataPetugas.size();
+    }
+
+    public String getSemuaSensorTeks() {
+        if (daftarSensor.isEmpty()) {
+            return "Belum ada data sensor yang tersimpan di sistem.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarSensor.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(daftarSensor.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariSensorLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaSensorTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        String key = kataKunci.trim().toLowerCase();
+        for (SensorLingkungan s : daftarSensor) {
+            if (s.getIdSensor().toLowerCase().contains(key) ||
+                s.getLokasiKecamatan().toLowerCase().contains(key)) {
+                sb.append(nomor++).append(". ")
+                  .append(s.getInfoTeks())
+                  .append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada sensor yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
+
+    // --- FITUR SERIALIZATION ---
     public void simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("data_smartriver.dat");
@@ -43,7 +86,7 @@ public class PusatMonitoring {
         }
     }
 
-    // --- FITUR DESERIALIZATION (MENGHIDUPKAN OBJEK DARI FILE) ---
+    // --- FITUR DESERIALIZATION ---
     @SuppressWarnings("unchecked")
     public void muatDataDariFile() {
         try {

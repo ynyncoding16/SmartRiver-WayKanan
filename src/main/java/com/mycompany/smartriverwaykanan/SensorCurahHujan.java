@@ -14,6 +14,13 @@ public class SensorCurahHujan extends SensorLingkungan implements DapatDikalibra
     public int getCurahHujanMm() { return this.curahHujanMm; }
 
     @Override
+    public String getInfoTeks() {
+        String status = (this.curahHujanMm > 50) ? "HUJAN LEBAT" : "NORMAL";
+        return String.format("[Rainfall   ] ID: %s | Kec. %s | Thn: %d | Curah Hujan: %d mm/jam (%s)",
+                getIdSensor(), getLokasiKecamatan(), getTahunPasang(), this.curahHujanMm, status);
+    }
+
+    @Override
     public void tampilkanInfo() {
         System.out.printf("[Sensor Rainfall   ] ");
         super.tampilkanInfo();

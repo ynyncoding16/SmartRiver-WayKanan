@@ -35,6 +35,11 @@ public abstract class SensorLingkungan implements Serializable {
         }
     }
 
+    public String getInfoTeks() {
+        return String.format("ID: %s | Lokasi: %s | Thn: %d",
+                this.idSensor, this.lokasiKecamatan, this.tahunPasang);
+    }
+
     public void tampilkanInfo() {
         System.out.printf("ID: %-8s | Lokasi: %-16s | Thn: %d", 
                 this.idSensor, this.lokasiKecamatan, this.tahunPasang);

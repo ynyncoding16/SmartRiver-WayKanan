@@ -14,6 +14,13 @@ public class SensorKetinggianAir extends SensorLingkungan implements DapatDikali
     public int getKetinggianAirCm() { return this.ketinggianAirCm; }
 
     @Override
+    public String getInfoTeks() {
+        String status = (this.ketinggianAirCm > 200) ? "SIAGA 1 BANJIR" : "AMAN";
+        return String.format("[Water Level] ID: %s | Kec. %s | Thn: %d | Tinggi Air: %d cm (%s)",
+                getIdSensor(), getLokasiKecamatan(), getTahunPasang(), this.ketinggianAirCm, status);
+    }
+
+    @Override
     public void tampilkanInfo() {
         System.out.printf("[Sensor Water Level] ");
         super.tampilkanInfo();
