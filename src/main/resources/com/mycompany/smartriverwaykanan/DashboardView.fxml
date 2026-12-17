@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="660.0" prefWidth="980.0"
+            style="-fx-background-color: #f4f8f6;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.smartriverwaykanan.DashboardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="tgJenisSensor"/>
+    </fx:define>
+
+    <!-- HEADER / TOP TOOLBAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0"
+              style="-fx-background-color: #1b4332; -fx-padding: 12 18 12 18;">
+            <VBox spacing="2.0">
+                <Label fx:id="lblJudulPusat" text="SMART RIVER WAY KANAN"
+                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label fx:id="lblPetugasAktif" text="Operator: ADMIN"
+                       style="-fx-text-fill: #b7e4c7; -fx-font-size: 12px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Ubah Nama Posko" onAction="#handleUbahNamaPusat"
+                    style="-fx-background-color: #40916c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Simpan Data (Ctrl+S)" onAction="#handleSimpanData"
+                    style="-fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- KONTEN UTAMA: 3 TAB -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <!-- TAB 1: MANAJEMEN SENSOR -->
+            <Tab text="Manajemen Sensor">
+                <HBox spacing="16.0" style="-fx-padding: 14;">
+                    <!-- KIRI: FORM INPUT SENSOR -->
+                    <ScrollPane fitToWidth="true" prefWidth="430.0" style="-fx-background-color: transparent;">
+                        <VBox spacing="8.0" style="-fx-background-color: white; -fx-padding: 14; -fx-border-color: #d8e2dc; -fx-border-radius: 6;">
+                            <Label text="Form Tambah Perangkat Sensor"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4332;"/>
+
+                            <Label text="Jenis Perangkat:" style="-fx-font-weight: bold;"/>
+                            <HBox spacing="10.0">
+                                <RadioButton fx:id="rbWaterLevel" text="Ketinggian Air" toggleGroup="$tgJenisSensor"
+                                             onAction="#handlePilihJenis" selected="true"/>
+                                <RadioButton fx:id="rbRainfall" text="Curah Hujan" toggleGroup="$tgJenisSensor"
+                                             onAction="#handlePilihJenis"/>
+                                <RadioButton fx:id="rbCCTV" text="CCTV Sungai" toggleGroup="$tgJenisSensor"
+                                             onAction="#handlePilihJenis"/>
+                            </HBox>
+
+                            <Label text="ID Sensor (Format S-001 / C-001):"/>
+                            <TextField fx:id="tfIdSensor" promptText="Contoh: S-004" onKeyPressed="#handleKeyFormSensor"/>
+                            <Label fx:id="lblErrorId" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                            <Label text="Lokasi Kecamatan:"/>
+                            <TextField fx:id="tfLokasi" promptText="Contoh: Banjit" onKeyPressed="#handleKeyFormSensor"/>
+                            <Label fx:id="lblErrorLokasi" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                            <Label text="Zona DAS Sungai:"/>
+                            <ComboBox fx:id="cbZonaSungai" prefWidth="390.0" promptText="-- Pilih Zona Sungai --"/>
+                            <Label fx:id="lblErrorZona" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                            <Label text="Tahun Pasang (2001 - 2026):"/>
+                            <TextField fx:id="tfTahun" promptText="Contoh: 2026" onKeyPressed="#handleKeyFormSensor"/>
+                            <Label fx:id="lblErrorTahun" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                            <Label text="Tanggal Pemasangan:"/>
+                            <DatePicker fx:id="dpTanggalPasang" prefWidth="390.0"/>
+                            <Label fx:id="lblErrorTanggal" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                            <Label fx:id="lblKhusus" text="Ketinggian Air (cm):"/>
+                            <TextField fx:id="tfKhusus" promptText="Contoh: 185" onKeyPressed="#handleKeyFormSensor"/>
+                            <Label fx:id="lblErrorKhusus" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                            <Label text="Catatan Teknis Lapangan:"/>
+                            <TextArea fx:id="taCatatanTeknis" prefRowCount="2" promptText="Opsional: kondisi tiang penyangga / sinyal..."/>
+
+                            <CheckBox fx:id="chkAktifBeroperasi" text="Perangkat Aktif Beroperasi" selected="true"/>
+
+                            <HBox spacing="10.0" style="-fx-padding: 6 0 0 0;">
+                                <Button fx:id="btnTambahSensor" text="Tambah Sensor" onAction="#handleAksiSensor"
+                                        style="-fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <Button fx:id="btnResetSensor" text="Reset Form" onAction="#handleAksiSensor"
+                                        style="-fx-background-color: #d8e2dc; -fx-text-fill: #1b4332;"/>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+
+                    <!-- KANAN: DAFTAR SENSOR & AKSI -->
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white; -fx-padding: 14; -fx-border-color: #d8e2dc; -fx-border-radius: 6;">
+                        <Label text="Daftar Perangkat Terpasang (Klik 2x untuk Detail)"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4332;"/>
+
+                        <TextField fx:id="tfCariSensor" promptText="Live Search: ketik ID sensor atau nama kecamatan..."
+                                   onKeyReleased="#handleLiveSearch"/>
+
+                        <ListView fx:id="lvSensor" VBox.vgrow="ALWAYS" onMouseClicked="#handleKlikDaftarSensor"/>
+
+                        <HBox spacing="10.0">
+                            <Button text="Cari Exact ID" onAction="#handleCariExact"
+                                    style="-fx-background-color: #40916c; -fx-text-fill: white;"/>
+                            <Button text="Kalibrasi Sensor" onAction="#handleKalibrasiSensor"
+                                    style="-fx-background-color: #1d4ed8; -fx-text-fill: white;"/>
+                            <Button text="Hapus Terpilih" onAction="#handleHapusSensor"
+                                    style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- TAB 2: MANAJEMEN PETUGAS -->
+            <Tab text="Manajemen Petugas">
+                <HBox spacing="16.0" style="-fx-padding: 14;">
+                    <VBox spacing="8.0" prefWidth="400.0"
+                          style="-fx-background-color: white; -fx-padding: 14; -fx-border-color: #d8e2dc; -fx-border-radius: 6;">
+                        <Label text="Registrasi Petugas Lapangan"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4332;"/>
+
+                        <Label text="ID Petugas (Format PTG-01):"/>
+                        <TextField fx:id="tfIdPetugas" promptText="Contoh: PTG-04"/>
+                        <Label fx:id="lblErrorIdPetugas" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <Label text="Nama Lengkap Petugas:"/>
+                        <TextField fx:id="tfNamaPetugas" promptText="Contoh: Siti Rahmawati"/>
+                        <Label fx:id="lblErrorNamaPetugas" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <Label text="Email Dinas:"/>
+                        <TextField fx:id="tfEmailPetugas" promptText="Contoh: siti@waykanan.go.id"/>
+                        <Label fx:id="lblErrorEmailPetugas" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <CheckBox fx:id="chkSertifikasi" text="Memiliki Sertifikasi K3 &amp; Kalibrasi Lapangan"/>
+                        <Label fx:id="lblErrorSertifikasi" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <HBox spacing="10.0" style="-fx-padding: 8 0 0 0;">
+                            <Button fx:id="btnTambahPetugas" text="Daftarkan Petugas" onAction="#handleAksiPetugas"
+                                    style="-fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button fx:id="btnResetPetugas" text="Reset" onAction="#handleAksiPetugas"
+                                    style="-fx-background-color: #d8e2dc; -fx-text-fill: #1b4332;"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white; -fx-padding: 14; -fx-border-color: #d8e2dc; -fx-border-radius: 6;">
+                        <Label text="Daftar Petugas Terdaftar (HashMap)"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4332;"/>
+                        <ListView fx:id="lvPetugas" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- TAB 3: INSPEKSI & LOG FILE I/O -->
+            <Tab text="Inspeksi &amp; Log File I/O">
+                <HBox spacing="16.0" style="-fx-padding: 14;">
+                    <VBox spacing="10.0" prefWidth="380.0"
+                          style="-fx-background-color: white; -fx-padding: 14; -fx-border-color: #d8e2dc; -fx-border-radius: 6;">
+                        <Label text="Catat Inspeksi Lapangan"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4332;"/>
+
+                        <Label text="ID Petugas Pemeriksa:"/>
+                        <TextField fx:id="tfIdPetugasInspeksi" promptText="Contoh: PTG-01"/>
+
+                        <Label text="Pilih Perangkat Sensor:"/>
+                        <ComboBox fx:id="cbPilihSensor" prefWidth="350.0" promptText="-- Pilih Sensor --"/>
+
+                        <Label text="Tanggal Inspeksi:"/>
+                        <DatePicker fx:id="dpTanggalInspeksi" prefWidth="350.0"/>
+
+                        <Button text="Proses &amp; Simpan Log Inspeksi" onAction="#handleProsesInspeksi"
+                                style="-fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white; -fx-padding: 14; -fx-border-color: #d8e2dc; -fx-border-radius: 6;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Riwayat File log_inspeksi.txt"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1b4332;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Muat Ulang Log" onAction="#handleMuatLog"
+                                    style="-fx-background-color: #40916c; -fx-text-fill: white;"/>
+                        </HBox>
+                        <TextArea fx:id="taLogInspeksi" editable="false" VBox.vgrow="ALWAYS"
+                                  style="-fx-font-family: 'Consolas', monospace;"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <!-- FOOTER / STATUS BAR -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0"
+              style="-fx-background-color: #d8e2dc; -fx-padding: 8 16 8 16;">
+            <Label fx:id="lblStatusBar" text="Sistem siap." style="-fx-text-fill: #1b4332;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatistik" text="Sensor: 0 | Petugas: 0"
+                   style="-fx-font-weight: bold; -fx-text-fill: #1b4332;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

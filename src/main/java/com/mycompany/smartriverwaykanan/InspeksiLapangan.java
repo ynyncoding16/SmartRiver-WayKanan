@@ -2,31 +2,38 @@ package com.mycompany.smartriverwaykanan;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class InspeksiLapangan {
     public static void prosesInspeksi(Petugas petugas, SensorLingkungan sensor) {
-        System.out.println("\n===== STRUK INSPEKSI LAPANGAN =====");
-        System.out.println("Petugas   : " + petugas.getNama() + " (" + petugas.getIdPetugas() + ")");
-        System.out.println("Perangkat : " + sensor.getIdSensor() + " - Kec. " + sensor.getLokasiKecamatan());
-        System.out.println("Status    : Berhasil dicatat di sistem monitoring.");
+        prosesInspeksiGUI(petugas, sensor, LocalDate.now());
+    }
 
-        sensor.cekStatus();
+    public static String prosesInspeksiGUI(Petugas petugas, SensorLingkungan sensor, LocalDate tanggalInspeksi) {
+        StringBuilder struk = new StringBuilder();
+        struk.append("Petugas   : ").append(petugas.getNama()).append(" (").append(petugas.getIdPetugas()).append(")\n");
+        struk.append("Perangkat : ").append(sensor.getIdSensor()).append(" - Kec. ").append(sensor.getLokasiKecamatan()).append("\n");
+        struk.append("Tanggal   : ").append(tanggalInspeksi).append("\n");
+        struk.append("Status    : Berhasil dicatat di sistem monitoring.\n");
 
         if (sensor instanceof DapatDikalibrasi) {
             ((DapatDikalibrasi) sensor).lakukanKalibrasi();
+            struk.append("Tindakan  : Kalibrasi sensor fisik telah dijalankan.\n");
         }
         if (sensor instanceof DapatKirimSinyal) {
             ((DapatKirimSinyal) sensor).kirimSinyalBahaya();
+            struk.append("Sinyal    : Uji transmisi sinyal darurat ke posko aktif.");
         }
-        System.out.println("===================================");
 
-        // FILE I/O (WRITE): Mencatat riwayat inspeksi ke file teks log_inspeksi.txt
         try (FileWriter pipaTulis = new FileWriter("log_inspeksi.txt", true)) {
-            String log = "Petugas: " + petugas.getNama() + " (" + petugas.getIdPetugas() + ") | Sensor: " 
+            String log = "[" + tanggalInspeksi + "] Petugas: " + petugas.getNama()
+                       + " (" + petugas.getIdPetugas() + ") | Sensor: "
                        + sensor.getIdSensor() + " - Kec. " + sensor.getLokasiKecamatan() + "\n";
             pipaTulis.write(log);
         } catch (IOException e) {
-            System.out.println("Peringatan: Gagal menulis log inspeksi ke file. " + e.getMessage());
+            struk.append("\n[Peringatan Log] Gagal menulis log_inspeksi.txt: ").append(e.getMessage());
         }
+
+        return struk.toString();
     }
 }
