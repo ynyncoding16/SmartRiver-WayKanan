@@ -1,4 +1,4 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;

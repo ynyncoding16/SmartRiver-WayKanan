@@ -1,4 +1,4 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
 
 public class CCTVBantaranSungai extends SensorLingkungan implements DapatKirimSinyal {
     private String resolusiKamera;

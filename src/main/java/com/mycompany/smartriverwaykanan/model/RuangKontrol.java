@@ -1,4 +1,4 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
 
 public class RuangKontrol {
     private String namaRuangan;

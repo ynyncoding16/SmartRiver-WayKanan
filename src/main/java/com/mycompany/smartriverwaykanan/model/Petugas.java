@@ -1,4 +1,4 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
 
 import java.io.Serializable;
 
@@ -13,6 +13,9 @@ public class Petugas implements Serializable {
     }
 
     public Petugas(String idPetugas, String nama, String email) {
+        if (idPetugas == null || !idPetugas.matches("P-\\d+")) {
+            throw new IllegalArgumentException("Format ID Petugas harus diawali 'P-' diikuti angka (contoh: P-01)!");
+        }
         this.idPetugas = idPetugas;
         this.nama = nama;
         this.email = email;

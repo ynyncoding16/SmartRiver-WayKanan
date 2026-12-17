@@ -1,5 +1,15 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.controller;
 
+import com.mycompany.smartriverwaykanan.model.CCTVBantaranSungai;
+import com.mycompany.smartriverwaykanan.model.DapatDikalibrasi;
+import com.mycompany.smartriverwaykanan.view.DialogHelper;
+import com.mycompany.smartriverwaykanan.model.InspeksiLapangan;
+import com.mycompany.smartriverwaykanan.model.Petugas;
+import com.mycompany.smartriverwaykanan.model.PusatMonitoring;
+import com.mycompany.smartriverwaykanan.model.SensorCurahHujan;
+import com.mycompany.smartriverwaykanan.model.SensorKetinggianAir;
+import com.mycompany.smartriverwaykanan.model.SensorLingkungan;
+import com.mycompany.smartriverwaykanan.model.SensorTidakDitemukanException;
 import java.util.*;
 import javafx.scene.input.*;
 import javafx.scene.control.*;
@@ -522,7 +532,7 @@ public class DashboardController {
         indeksTampil.clear();
 
         String kunci = (filter == null) ? "" : filter.trim().toLowerCase();
-        ArrayList<SensorLingkungan> semua = pusatWayKanan.getDaftarSensor();
+        List<SensorLingkungan> semua = pusatWayKanan.getDaftarSensor();
 
         for (int i = 0; i < semua.size(); i++) {
             SensorLingkungan s = semua.get(i);

@@ -1,4 +1,7 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
+
+import com.mycompany.smartriverwaykanan.model.DapatKirimSinyal;
+import com.mycompany.smartriverwaykanan.model.DapatDikalibrasi;
 
 public class SensorKetinggianAir extends SensorLingkungan implements DapatDikalibrasi, DapatKirimSinyal {
     private int ketinggianAirCm;

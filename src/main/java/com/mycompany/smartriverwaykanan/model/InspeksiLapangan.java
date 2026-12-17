@@ -1,4 +1,4 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
 
 import java.io.FileWriter;
 import java.io.IOException;

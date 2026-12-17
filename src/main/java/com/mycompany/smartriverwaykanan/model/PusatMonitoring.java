@@ -1,8 +1,10 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Scanner;
 
 public class PusatMonitoring {
@@ -45,8 +47,8 @@ public class PusatMonitoring {
         return false;
     }
 
-    public ArrayList<SensorLingkungan> getDaftarSensor() {
-        return this.daftarSensor;
+    public List<SensorLingkungan> getDaftarSensor() {
+        return Collections.unmodifiableList(this.daftarSensor);
     }
 
     public ArrayList<Petugas> getDaftarPetugas() {

@@ -8,7 +8,7 @@
             style="-fx-background-color: #f4f8f6;"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.smartriverwaykanan.DashboardController">
+            fx:controller="com.mycompany.smartriverwaykanan.controller.DashboardController">
 
     <fx:define>
         <ToggleGroup fx:id="tgJenisSensor"/>

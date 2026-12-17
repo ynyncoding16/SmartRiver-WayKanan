@@ -1,4 +1,4 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.view;
 
 import java.util.*;
 import javafx.scene.control.*;

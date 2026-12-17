@@ -1,4 +1,6 @@
-package com.mycompany.smartriverwaykanan;
+package com.mycompany.smartriverwaykanan.model;
+
+import com.mycompany.smartriverwaykanan.model.DapatDikalibrasi;
 
 public class SensorCurahHujan extends SensorLingkungan implements DapatDikalibrasi {
     private int curahHujanMm;
